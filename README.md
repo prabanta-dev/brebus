@@ -2,7 +2,7 @@
 
 **AI models on your own computer, in a window of their own, with no cloud.** Brebus is the app of [Janas](https://github.com/prabanta-dev/janas): chats and projects with the models of your computer, your documents searched and given to them, artifacts, code run in a cage, voice, tools, and a server for other programs. Nothing leaves the computer unless you ask it to: the models run on it, your chats and documents stay on it.
 
-![Brebus: a chat with Qwen3.5-9B, which made a page with a doughnut chart of a monthly budget, open beside the chat as an artifact](img/brebus.png)
+![Brebus: a chat with Qwen3.5-9B, which made a page of a monthly budget, a doughnut chart and a table of the amounts, open beside the chat as an artifact](img/brebus.png)
 
 > **Download Brebus only from here** and from [Janas's releases](https://github.com/prabanta-dev/janas/releases). Other sites using these names are not the project's.
 
