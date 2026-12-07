@@ -16,12 +16,14 @@
 | **Linux** x86-64, Arch and the systems made from it (CachyOS, EndeavourOS, Manjaro...) | Brebus's pacman repository, [below](#arch-linux-the-repository): `pacman -Syu` keeps it updated. Or the package alone, not updated: [brebus.x86_64.pkg.tar.zst](https://github.com/prabanta-dev/brebus/releases/latest/download/brebus.x86_64.pkg.tar.zst) (`sudo pacman -U ./brebus.x86_64.pkg.tar.zst`) |
 | **Linux** x86-64, any distribution with the C library of Ubuntu 22.04 or later | [brebus-x86_64.AppImage](https://github.com/prabanta-dev/brebus/releases/latest/download/brebus-x86_64.AppImage) (`chmod +x`, then start it: one file, nothing installed) |
 | **Linux on 64-bit ARM**, Ubuntu 22.04, Debian 12 and later | [brebus-linux-aarch64.tar.gz](https://github.com/prabanta-dev/brebus/releases/latest/download/brebus-linux-aarch64.tar.gz) (unpack it, start `./brebus`) |
+| **macOS** 14 and later, Apple Silicon | [brebus-macos-arm64.zip](https://github.com/prabanta-dev/brebus/releases/latest/download/brebus-macos-arm64.zip) (unzip it, move `Brebus.app` into *Applications*) |
 
 
-**macOS (Apple Silicon) and Windows on 64-bit ARM**: Brebus comes there later: its window for macOS is built but not yet tried on a Mac's screen, and on Windows on ARM it has not been tried yet. Janas, its engine and programs, already runs there: [janas-macos-arm64.tar.gz](https://github.com/prabanta-dev/janas/releases/latest/download/janas-macos-arm64.tar.gz) and [janas-windows-aarch64.zip](https://github.com/prabanta-dev/janas/releases/latest/download/janas-windows-aarch64.zip).
+**Windows on 64-bit ARM**: Brebus comes there later, it has not been tried yet. Janas, its engine and programs, already runs there: [janas-windows-aarch64.zip](https://github.com/prabanta-dev/janas/releases/latest/download/janas-windows-aarch64.zip).
 The SHA-256 of every file: `SHA256SUMS` in the [release](https://github.com/prabanta-dev/brebus/releases/latest). Each release of Brebus is built from the sources of the [release of Janas](https://github.com/prabanta-dev/janas/releases) of the same version, by GitHub. Installing and removing it, step by step: [the guide](https://github.com/prabanta-dev/janas/blob/main/docs/brebus.md#install-it).
 
 - **Windows** warns that the setup is from an unknown publisher (Windows protected your PC): it is not signed yet. *More info*, then *Run anyway*.
+- **macOS** stops `Brebus.app` the first time: it is not signed by Apple yet. In a terminal, `xattr -dr com.apple.quarantine /Applications/Brebus.app`, or start it, then *System Settings › Privacy & Security › Open Anyway*. Brebus uses Apple's GPU through Metal; its window, WebKit's, has been opened on GitHub's Macs (a virtual machine), not yet on a real Mac's screen.
 - **Linux**: the .deb, the .rpm and the pacman package put Brebus in `/opt/brebus-janas`, `brebus` on the PATH and in the desktop's menu; removing the package takes it all away (your chats and models are yours, in your home). The window is WebKitGTK's (`libwebkit2gtk-4.1-0` on Debian and Ubuntu, `webkit2gtk4.1` with .rpm, `webkit2gtk-4.1` on Arch, recommended by the packages); where it is missing, or there is no display, Brebus opens its page in the browser.
 
 ### Arch Linux: the repository
@@ -63,7 +65,7 @@ The guide to all of it, from installing it to every button, with what to do when
 
 ## How it works
 
-Brebus is a small program that shows its page in a window (WebView2 on Windows, WebKitGTK on Linux) and carries Janas's tools beside it: `janas-get` downloads the models, and each model loaded runs in a `janas-server` of its own, on this computer only. The engine, Janas-LLM, measures the machine - memory, CPU, GPU through Vulkan, the NPU of Intel's Core Ultra, the NVMe SSD - and chooses how to run each model; a mixture of experts larger than the memory runs, its experts read from the disk as they are needed. Its performance, measured against llama.cpp: [Janas's README](https://github.com/prabanta-dev/janas#measured-performance).
+Brebus is a small program that shows its page in a window (WebView2 on Windows, WebKitGTK on Linux, WebKit on macOS) and carries Janas's tools beside it: `janas-get` downloads the models, and each model loaded runs in a `janas-server` of its own, on this computer only. The engine, Janas-LLM, measures the machine - memory, CPU, GPU through Vulkan (Metal on a Mac), the NPU of Intel's Core Ultra, the NVMe SSD - and chooses how to run each model; a mixture of experts larger than the memory runs, its experts read from the disk as they are needed. Its performance, measured against llama.cpp: [Janas's README](https://github.com/prabanta-dev/janas#measured-performance).
 
 ## Sources, problems, licence
 
